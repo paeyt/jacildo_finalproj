@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyla Faith Jacildo Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #f43f5e;
+      --blush: #fda4af;
+      --petal: #ffe4e6;
+      --lavender: #c4b5fd;
+      --lilac: #ede9fe;
+      --mauve: #a78bfa;
+      --cream: #fff7f0;
+      --gold: #f59e0b;
+      --charcoal: #1e1a2e;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    .playfair { font-family: 'Playfair Display', serif; }
+    .dancing { font-family: 'Dancing Script', cursive; }
+
+    /* Animated gradient mesh background */
+    .mesh-bg {
+      background: 
+        radial-gradient(ellipse 80% 60% at 20% 10%, #fce7f3 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, #ede9fe 0%, transparent 60%),
+        radial-gradient(ellipse 70% 40% at 50% 80%, #fce7f3 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 70%, #f0fdf4 0%, transparent 60%),
+        #fff7f0;
+    }
+
+    /* Floating blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .blob-1 { width: 380px; height: 380px; background: #fda4af; top: -80px; left: -100px; animation-delay: 0s; }
+    .blob-2 { width: 300px; height: 300px; background: #c4b5fd; top: 200px; right: -80px; animation-delay: 2s; }
+    .blob-3 { width: 250px; height: 250px; background: #fdba74; bottom: 100px; left: 30%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* Sparkle / flower decorations */
+    .deco {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.5;
+      animation: sparkle 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.5; }
+      50% { transform: rotate(20deg) scale(1.2); opacity: 0.9; }
+    }
+
+    /* Nav */
+    nav {
+      backdrop-filter: blur(20px);
+      background: rgba(255,247,240,0.85);
+      border-bottom: 1px solid rgba(244,63,94,0.12);
+    }
+
+    /* Pill badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-rose { background: #ffe4e6; color: #f43f5e; }
+    .badge-lavender { background: #ede9fe; color: #7c3aed; }
+    .badge-mint { background: #d1fae5; color: #059669; }
+    .badge-gold { background: #fef3c7; color: #d97706; }
+    .badge-sky { background: #e0f2fe; color: #0284c7; }
+
+    /* Cards */
+    .card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(244,63,94,0.12);
+      border-radius: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(244,63,94,0.15);
+    }
+
+    /* Section divider */
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #f43f5e, #c4b5fd);
+      border-radius: 999px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Timeline dots */
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(135deg, #f43f5e, #c4b5fd);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* Skill bars */
+    .skill-bar {
+      height: 8px;
+      background: #ffe4e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f43f5e, #a78bfa);
+      border-radius: 999px;
+      transition: width 1s ease;
+    }
+
+    /* Floral accents in headings */
+    .floral::before { content: "✿ "; color: var(--rose); }
+    .floral::after  { content: " ✿"; color: var(--mauve); }
+
+    /* Contact form */
+    .form-input {
+      width: 100%;
+      padding: 12px 18px;
+      border: 1.5px solid #fda4af;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.8);
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: #f43f5e; box-shadow: 0 0 0 3px rgba(244,63,94,0.12); }
+
+    /* Btn */
+    .btn-primary {
+      background: linear-gradient(135deg, #f43f5e, #a78bfa);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: scale(1.03); }
+
+    /* Project image placeholder */
+    .proj-img {
+      height: 180px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .revealed { opacity: 1; transform: translateY(0); }
+
+    /* LinkedIn ribbon */
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #0077b5;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .linkedin-btn:hover { opacity: 0.88; }
+
+    /* Footer */
+    footer {
+      background: var(--charcoal);
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 640px) {
+      .blob { display: none; }
+    }
+  </style>
+</head>
+<body class="mesh-bg">
+
+  <!-- ─── Decorative petals ─── -->
+  <span class="deco" style="top:12%;left:5%">🌸</span>
+  <span class="deco" style="top:35%;right:4%;animation-delay:1s">🌷</span>
+  <span class="deco" style="top:60%;left:2%;animation-delay:2s">✨</span>
+  <span class="deco" style="top:80%;right:6%;animation-delay:1.5s">🌸</span>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="dancing text-2xl text-rose-500">Hi, I'm Faith!</span>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#about"   class="hover:text-rose-500 transition-colors">About</a>
+        <a href="#projects" class="hover:text-rose-500 transition-colors">Projects</a>
+        <a href="#skills"  class="hover:text-rose-500 transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-rose-500 transition-colors">Contact</a>
+        <a href="https://www.linkedin.com/in/your-linkedin-url" target="_blank" class="linkedin-btn">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.23 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <!-- Mobile hamburger -->
+      <button id="menuBtn" class="md:hidden text-rose-500 text-2xl">☰</button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4 text-sm font-medium text-slate-600">
+      <a href="#about"    class="hover:text-rose-500">About</a>
+      <a href="#projects" class="hover:text-rose-500">Projects</a>
+      <a href="#outputs"  class="hover:text-rose-500">Outputs</a>
+      <a href="#skills"   class="hover:text-rose-500">Skills</a>
+      <a href="#contact"  class="hover:text-rose-500">Contact</a>
+      <a href="https://www.linkedin.com/in/your-linkedin-url" target="_blank" class="linkedin-btn w-fit">
+        LinkedIn
+      </a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="about" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden">
+    <!-- Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <!-- Avatar -->
+      <div class="relative inline-block mb-6">
+        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-rose-300 to-violet-300 mx-auto flex items-center justify-center text-5xl shadow-xl border-4 border-white">
+          <img src="images/self.jpg" alt=" " class="w-32 h-32 rounded-full bg-gradient-to-br from-rose-300 to-violet-300 mx-auto flex items-center justify-center"
+        </div>
+        <span class="absolute -bottom-1 -right-1 bg-white rounded-full px-2 py-1 text-lg shadow">✨</span>
+      </div>
+
+      <p class="dancing text-rose-400 text-2xl mb-2">Hello, I'm</p>
+      <h1 class="playfair text-5xl md:text-7xl font-black text-slate-800 leading-tight mb-3">
+        Kyla Faith J. Jacildo
+      </h1>
+      <p class="dancing text-violet-400 text-xl mb-6">— Database & Web Developer —</p>
+
+      <!-- 2-sentence hook -->
+      <p class="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
+        I am a <strong class="text-rose-500">Full-Stack Database</strong> specializing in designing secure, scalable, and high-performance data-driven systems that power modern web applications.
+I bridge the gap between efficient database architecture and seamless user experiences — because reliable data is the backbone of every great system..
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#projects" class="btn-primary">View My Work </a>
+        <a href="#contact" class="btn-primary" style="background: linear-gradient(135deg,#a78bfa,#f43f5e)">Say Hello 🌷</a>
+      </div>
+
+      <!-- Socials -->
+      <div class="mt-8 flex items-center justify-center gap-5">
+        <a href="https://www.linkedin.com/in/kyla-faith-jacildo-26a562408/" target="_blank" class="linkedin-btn text-xs">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 .77 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.23 0z"/></svg>
+          linkedin.com/in/your-linkedin-url
+        </a>
+        <a href="https://github.com/paeyt" target="_blank"
+           class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-800 text-white text-xs font-semibold hover:opacity-85 transition">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.31 3.44 9.82 8.21 11.41.6.11.82-.26.82-.58l-.01-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─── -->
+  <section id="projects" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <div class="divider"></div>
+        <h2 class="playfair text-4xl md:text-5xl font-black text-slate-800 floral">Projects</h2>
+        <p class="text-slate-500 mt-3">Things I built with love & late-night coffee ☕</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Project 1 -->
+        <div class="card p-6 reveal">
+         <div class="proj-img mb-4" style="background: linear-gradient(135deg,#fce7f3,#ede9fe); padding:20px; border-radius:16px;">
+    <img src="images/powerbi.png" alt="" style="width:100%; height:auto; border-radius:12px;">
+</div>
+          <h3 class="playfair text-xl font-bold text-slate-800 mb-2">Business Report </h3>
+          <p class="text-slate-500 text-sm mb-4"><strong class="text-rose-500">Problem:</strong> Small boutiques lacked affordable, custom storefronts. <strong class="text-violet-500">Solution:</strong> Built a full-stack shop with cart, payment gateway, and admin dashboard.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="badge badge-rose">React</span>
+            <span class="badge badge-lavender">Node.js</span>
+            <span class="badge badge-mint">PostgreSQL</span>
+            <span class="badge badge-sky">Stripe API</span>
+          </div>
+          <a href="#" class="text-rose-500 text-sm font-semibold hover:underline">Live Demo →</a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card p-6 reveal">
+          <div class="proj-img mb-4" style="background: linear-gradient(135deg,#d1fae5,#fce7f3); padding:20px; border-radius:16px;" >
+            <img src="images/flutter.png" alt="" style="width:100%; height:auto; border-radius:12px;">
+          </div>
+          <h3 class="playfair text-xl font-bold text-slate-800 mb-2">Mob App Project</h3>
+          <p class="text-slate-500 text-sm mb-4"><strong class="text-rose-500">Problem:</strong> Clients couldn't visualize real-time KPIs in one place. <strong class="text-violet-500">Solution:</strong> Designed an interactive dashboard pulling live data via REST APIs.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="badge badge-gold">Vue.js</span>
+            <span class="badge badge-rose">D3.js</span>
+            <span class="badge badge-mint">Python</span>
+            <span class="badge badge-sky">Cloudflare</span>
+          </div>
+          <a href="#" class="text-rose-500 text-sm font-semibold hover:underline">Live Demo →</a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card p-6 reveal">
+          <div class="proj-img mb-4" style="background: linear-gradient(135deg,#e0f2fe,#ede9fe); padding:20px; border-radius:16px;" >
+            <img src="images/image.png" alt="" style="width:100%; height:auto; border-radius:12px;">
+            </div>
+          <h3 class="playfair text-xl font-bold text-slate-800 mb-2">Island Hopping Website </h3>
+          <p class="text-slate-500 text-sm mb-4"><strong class="text-rose-500">Problem:</strong> Hard to find Island for Hopping Vacation <strong class="text-violet-500">Solution:</strong> Built a Website for easy finds.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="badge badge-rose">React Native</span>
+            <span class="badge badge-lavender">Firebase</span>
+            <span class="badge badge-sky">Twilio</span>
+          </div>
+          <a href="#" class="text-rose-500 text-sm font-semibold hover:underline">Live Demo →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── SKILLS & RESUME ─── -->
+  <section id="skills" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <div class="divider"></div>
+        <h2 class="playfair text-4xl md:text-5xl font-black text-slate-800 floral">Skills & Resume</h2>
+        <p class="text-slate-500 mt-3">What are my specialties </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+        <!-- Skill bars -->
+        <div class="reveal">
+          <h3 class="playfair text-2xl font-bold text-slate-700 mb-6">Technical Skills</h3>
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">SQL /MSSQL </span><span class="text-rose-400">95%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">JavaScript / TypeScript</span><span class="text-rose-400">85%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">React / Next.js</span><span class="text-rose-400">80%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">Node.js / Express</span><span class="text-rose-400">75%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">HTML/ CSS </span><span class="text-rose-400">70%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="font-medium text-slate-700">Cloudflare (Pages / Workers)</span><span class="text-rose-400">72%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+            </div>
+          </div>
+
+          <!-- ATS keyword cloud -->
+          <div class="mt-8">
+            <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">ATS Keywords</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-rose">Responsive Design</span>
+              <span class="badge badge-lavender">REST APIs</span>
+              <span class="badge badge-mint">Git & GitHub</span>
+              <span class="badge badge-gold">Agile / Scrum</span>
+              <span class="badge badge-sky">Figma</span>
+              <span class="badge badge-rose">CI/CD</span>
+              <span class="badge badge-lavender">Accessibility (WCAG)</span>
+              <span class="badge badge-mint">Performance Optimization</span>
+              <span class="badge badge-gold">SEO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="reveal">
+          <h3 class="playfair text-2xl font-bold text-slate-700 mb-6">Experience & Education</h3>
+          <div class="space-y-7">
+
+            <div class="flex gap-4">
+              <div class="timeline-dot mt-1"></div>
+              <div>
+                <p class="text-xs text-rose-400 font-semibold uppercase tracking-wider mb-1">2023 – Present</p>
+                <h4 class="font-bold text-slate-800">BS Information Technology Student</h4>
+                <p class="text-sm text-slate-500">Central Philippine University, Iloilo City </p>
+                <p class="text-sm text-slate-500 mt-1"> Thesis Leader: "Asuza Construction Services Information Sytsem."</p>
+             
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="timeline-dot mt-1"></div>
+              <div>
+                <p class="text-xs text-violet-400 font-semibold uppercase tracking-wider mb-1">2023 – Present</p>
+                <h4 class="font-bold text-slate-800">Database</h4>
+                <p class="text-sm text-slate-500 mt-1">Created Data over 25+</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="timeline-dot mt-1"></div>
+              <div>
+                <p class="text-xs text-rose-400 font-semibold uppercase tracking-wider mb-1">2024 – 2026</p>
+                <h4 class="font-bold text-slate-800">Board Member, College of Computer Studies</h4>
+                <p class="text-sm text-slate-500">2026 - 2027</p>
+                <p class="text-sm text-slate-500 mt-1"> Representative, College of Computer Studies </p>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="timeline-dot mt-1"></div>
+              <div>
+                <p class="text-xs text-violet-400 font-semibold uppercase tracking-wider mb-1">Certifications</p>
+                <div class="flex flex-wrap gap-2 mt-1">
+                  <span class="badge badge-rose">Cisco Net Acad</span>
+                  <span class="badge badge-sky">Database Management Specialty</span>
+                  <span class="badge badge-gold">Cloudflare Certified</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <a href="#" class="mt-8 inline-flex items-center gap-2 btn-primary text-sm" style="background:linear-gradient(135deg,#f43f5e,#a78bfa)">
+            ⬇ Download Full Resume
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact" class="py-20 px-6" style="background: linear-gradient(135deg,rgba(252,231,243,0.5),rgba(237,233,254,0.5));">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <div class="divider"></div>
+        <h2 class="playfair text-4xl md:text-5xl font-black text-slate-800 floral">Say Hello</h2>
+        <p class="text-slate-500 mt-3">Let's build something beautiful together 🌸</p>
+      </div>
+
+      <div class="card p-8 md:p-10 reveal">
+        <!-- Note: Replace action URL with your Cloudflare Worker endpoint -->
+        <div id="contactForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-slate-600 mb-1">Your Name</label>
+              <input id="fname" type="text" placeholder="Jane Doe" class="form-input" required />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-600 mb-1">Email Address</label>
+              <input id="femail" type="email" placeholder="hello@email.com" class="form-input" required />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-600 mb-1">Subject</label>
+            <input id="fsubject" type="text" placeholder="Project Inquiry / Collaboration / etc." class="form-input" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-600 mb-1">Message</label>
+            <textarea id="fmessage" rows="5" placeholder="Tell me about your project or just say hi! ✨" class="form-input resize-none"></textarea>
+          </div>
+          <p class="text-xs text-slate-400 italic">⚠ Connect this form to a Cloudflare Worker endpoint to prevent spam. No raw email addresses needed!</p>
+          <button onclick="handleSubmit()" class="btn-primary w-full text-center">Send Message 💌</button>
+          <div id="formMsg" class="hidden text-center text-green-600 font-semibold text-sm mt-2">✅ Message sent! I'll get back to you soon.</div>
+        </div>
+      </div>
+
+      <!-- Alternate contact -->
+      <div class="mt-8 flex flex-wrap justify-center gap-4 text-sm text-slate-600">
+        <a href="https://www.linkedin.com/in/kyla-faith-jacildo-26a562408/" target="_blank" class="linkedin-btn">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.23 0z"/></svg>
+          linkedin.com/in/your-linkedin-url
+        </a>
+        <a href="https://github.com/paeyt" target="_blank" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-800 text-white font-semibold hover:opacity-85 transition text-xs">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.31 3.44 9.82 8.21 11.41.6.11.82-.26.82-.58l-.01-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="py-10 px-6 text-center">
+    <p class="dancing text-rose-300 text-xl mb-2">Made with love & lots of </p>
+    <p class="text-slate-400 text-sm">© 2025 Kyla Faith J. Jacildo · Built with HTML, Tailwind CSS · Hosted on Cloudflare Pages</p>
+    <p class="text-slate-500 text-xs mt-2">
+      <a href="https://www.linkedin.com/in/kyla-faith-jacildo-26a562408/" target="_blank" class="text-blue-400 hover:underline">linkedin.com/in/your-linkedin-url</a>
+    </p>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Contact form mock submission (replace with actual Cloudflare Worker fetch)
+    function handleSubmit() {
+      const name    = document.getElementById('fname').value.trim();
+      const email   = document.getElementById('femail').value.trim();
+      const message = document.getElementById('fmessage').value.trim();
+      if (!name || !email || !message) { alert('Please fill in your name, email, and message.'); return; }
+
+      // ── Replace this block with your real Cloudflare Worker endpoint ──
+      // fetch('https://your-worker.your-subdomain.workers.dev/contact', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ name, email, message })
+      // });
+
+      document.getElementById('formMsg').classList.remove('hidden');
+      document.getElementById('fname').value = '';
+      document.getElementById('femail').value = '';
+      document.getElementById('fsubject').value = '';
+      document.getElementById('fmessage').value = '';
+    }
+
+    // Active nav link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(a => {
+        a.classList.toggle('text-rose-500', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>
